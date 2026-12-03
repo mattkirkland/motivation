@@ -458,22 +458,50 @@ App.fn.renderChoose = function(){
 
 App.fn.renderAgeLoop = function(){
   this.motto = mottoes[Math.floor(Math.random() * mottoes.length)];
+
+  // The stage (motto arc, coffin) is drawn once, then only the digits change
+  this.html(this.view('age')({ motto: this.motto }));
+  this.$count = $('count');
+  this.fitMotto();
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(this.fitMotto.bind(this));
+
+  this.renderAge();
   this.interval = setInterval(this.renderAge.bind(this), 100);
+};
+
+// Long mottoes are shrunk until they fit on the arc
+App.fn.fitMotto = function(){
+  var text = $('motto-text');
+  var arc  = $('motto-arc');
+  if (!text || !arc || !text.getComputedTextLength) return;
+
+  text.style.fontSize = '';
+  var size   = parseFloat(getComputedStyle(text).fontSize);
+  var length = text.getComputedTextLength();
+  var room   = arc.getTotalLength() * 0.96;
+
+  if (length > room)
+    text.style.fontSize = (size = size * room / length) + 'px';
+
+  // Tracking is added after every letter, so nudge by half a space to centre
+  var spacing = parseFloat(getComputedStyle(text).letterSpacing) || 0;
+  text.setAttribute('dx', spacing / 2);
 };
 
 App.fn.renderAge = function(){
   var now       = new Date
   var duration  = now - this.dob;
   var years     = duration / 31556900000;
+  var chars     = years.toFixed(9).split('');
 
-  var majorMinor = years.toFixed(9).toString().split('.');
+  var html = chars.map(function(c){
+    return c == '.' ? '<span class="dot"><i>.</i></span>'
+                    : '<span><i>' + c + '</i></span>';
+  }).join('');
 
   requestAnimationFrame(function(){
-    this.html(this.view('age')({
-      year:         majorMinor[0],
-      milliseconds: majorMinor[1],
-      motto:        this.motto
-    }));
+    this.$count.innerHTML = html;
   }.bind(this));
 };
 

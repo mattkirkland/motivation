@@ -2,45 +2,47 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <title>Memento Mori</title>
   <meta name="description" content="">
   <meta name="viewport" content="width=device-width">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fruktur:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="preload" href="css/fonts/JAFHerb-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=46">
 </head>
-<body>
+<body class="light-mode">
 
 <div id="current-time"></div>
 <div id="app"></div>
 
 <script id="dob-template" type="text/x-handlebars-template">
   <form>
-    <h1 id="dob" class="age-label">When were you born?</h1>
+    <h1 class="dob-label">When were you born?</h1>
 
     <footer>
       <input type="date" name="dob" id="dob">
       <button type="submit">Motivate</button>
     </footer>
-  <form>
+  </form>
 </script>
 
 <script id="age-template" type="text/x-handlebars-template">
-  <h1 class="age-label">{{motto}}</h1>
-
-  <div class="the-count">
-    <h2 class="count">{{year}}<sup>.{{milliseconds}}</sup></h2>
+  <div class="stage">
+    <svg class="motto" viewBox="0 0 1081 1188" aria-hidden="true">
+      <defs>
+        <!-- 240 degree arc over the coffin, centre (540,565), radius 372 -->
+        <path id="motto-arc" d="M 217.8 751 A 372 372 0 1 1 862.2 751" fill="none"/>
+      </defs>
+      <text id="motto-text"><textPath href="#motto-arc" startOffset="50%" text-anchor="middle">{{motto}}</textPath></text>
+    </svg>
+    <div class="coffin"></div>
+    <h2 class="count" id="count" aria-label="age"></h2>
   </div>
 </script>
-
 
 <script src="js/handlebars.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.min.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/clock.js"></script>
-<script src="app/app.js?v=2"></script>
+<script src="app/app.js?v=46"></script>
 
 </body>
 </html>
